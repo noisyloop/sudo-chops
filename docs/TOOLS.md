@@ -17,6 +17,7 @@ school phone, ask IT first.
 | Which version do I have? | `adb` | [Our version check](IPHONE.md#2-check-the-apps-version) |
 | Which servers does it contact? | PCAPdroid | App Privacy Report, with [our reader](IPHONE.md#1-see-where-claude-connects) |
 | Is my copy signed by the same developer as another? | `apksigner` | Not covered |
+| What did the app save on the phone? | Not covered | [Our backup check](IPHONE.md#3-for-researchers-search-a-backup) |
 | What could the code do? | jadx, apktool | Very limited: the code is normally encrypted |
 | What exactly did it send about me? | No simple tool | No simple tool |
 
@@ -41,6 +42,10 @@ Ubuntu and Debian users can install these from the standard library:
 sudo apt install adb aapt apksigner apktool yara ideviceinstaller libimobiledevice-utils
 ```
 
+On Arch, use `sudo pacman -S android-tools` for `adb`, and see the
+[iPhone tools for Arch](IPHONE.md#arch-linux). `apksigner` comes with Android's
+SDK build tools; our Android check works without it, but can't check the signer.
+
 | Tool | Phone | What it does | Status |
 |---|---|---|---|
 | [adb](https://developer.android.com/studio/releases/platform-tools) | Android | Shows the app version and copies the app file to your computer | Installs |
@@ -51,6 +56,8 @@ sudo apt install adb aapt apksigner apktool yara ideviceinstaller libimobiledevi
 | [jadx](https://github.com/skylot/jadx) | Android | Turns app code into more readable Java. Not every part converts | Not tested |
 | [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF) | Both | Automatic security report on an app file. Can raise false alarms | Not tested |
 | [ideviceinstaller](https://www.libimobiledevice.org/) | iPhone | Lists installed apps and versions | Installs |
+| [iphone_backup_decrypt](https://github.com/jsharkey13/iphone_backup_decrypt) | iPhone | Opens your own encrypted backup. Used by our backup check | Its code was tested on backups we made |
+| [ifuse](https://github.com/libimobiledevice/ifuse) | iPhone | Shows files an app chooses to share | Not tested |
 | [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) | iPhone | Lists apps and reads device information | Not tested |
 
 ## Tools on the phone

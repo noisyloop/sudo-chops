@@ -38,6 +38,7 @@ channel doesn't prove a copy is fixed.
 | Check a copy of the phone app, or research it | [docs/MOBILE.md](docs/MOBILE.md) |
 | Find iPhone and Android forensic tools | [docs/TOOLS.md](docs/TOOLS.md) |
 | Check an iPhone or iPad | [docs/IPHONE.md](docs/IPHONE.md) |
+| Move to GrapheneOS or LineageOS | [docs/SWITCHING.md](docs/SWITCHING.md) |
 | See the evidence and open questions | [docs/FINDINGS.md](docs/FINDINGS.md) |
 
 If your work or school manages the device, ask its IT team first.
@@ -50,7 +51,7 @@ Tools can help you look:
 | Phone | Easiest option | For researchers |
 |---|---|---|
 | Android | PCAPdroid shows which servers an app contacts | Connect it to a Linux computer and run [our combined check](docs/TOOLS.md#our-combined-android-check) |
-| iPhone/iPad | App Privacy Report, built in, shows which domains an app contacts | [Our iPhone tools](docs/IPHONE.md) read that report and check the app version. They can't search the encrypted code |
+| iPhone/iPad | App Privacy Report, built in, shows which domains an app contacts | [Our iPhone tools](docs/IPHONE.md) read that report, check the app version and search your own backup. They can't search the encrypted code |
 
 ```sh
 # Check the Claude app on a connected Android phone (changes nothing in the app)
