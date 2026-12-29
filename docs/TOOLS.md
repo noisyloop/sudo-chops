@@ -1,0 +1,139 @@
+# Phone forensic tools
+
+Last updated: 29 December 2026.
+
+These tools help you **look** at the Claude phone app. None can remove code
+from it. We found no ready-made tool for this specific check, so these are
+general tools that can help answer parts of the question.
+
+Use them only on your own phone, or with the owner's permission. On a work or
+school phone, ask IT first.
+
+## Which one should I use?
+
+| I want to know... | Android | iPhone/iPad |
+|---|---|---|
+| Is a reported name in the app? | [Our checker](MOBILE.md#check-a-copy-of-the-app) | Our checker, but expect "couldn't tell" |
+| Which version do I have? | `adb` | `ideviceinstaller` |
+| Which servers does it contact? | PCAPdroid | App Privacy Report |
+| Is my copy signed by the same developer as another? | `apksigner` | Not covered |
+| What could the code do? | jadx, apktool | Very limited: the code is normally encrypted |
+| What exactly did it send about me? | No simple tool | No simple tool |
+
+**Not technical?** App Privacy Report (iPhone) and PCAPdroid (Android) work on
+the phone itself. Or skip the detective work and
+[use Claude without the app](BROWSER.md).
+
+## Testing status
+
+- **Tested here:** we ran it on real open-source Android apps from the F-Droid
+  project, on Ubuntu 24.04.
+- **Installs:** it installs and starts, but we had no phone to connect.
+- **Not tested:** described from its documentation or articles.
+
+Nothing has been tested on the Claude app itself.
+
+## Tools for a Linux computer
+
+Ubuntu and Debian users can install these from the standard library:
+
+```sh
+sudo apt install adb aapt apksigner apktool yara ideviceinstaller libimobiledevice-utils
+```
+
+| Tool | Phone | What it does | Status |
+|---|---|---|---|
+| [adb](https://developer.android.com/studio/releases/platform-tools) | Android | Shows the app version and copies the app file to your computer | Installs |
+| `aapt` | Android | Shows a copied app's name, version and permissions | Tested here |
+| `apksigner` | Android | Shows who signed a copied app | Tested here |
+| [apktool](https://ibotpeaches.github.io/Apktool/) | Android | Unpacks an app so its low-level code can be searched | Tested here |
+| [YARA](https://virustotal.github.io/yara/) | Both | Searches files for patterns. See the warning below | Tested here |
+| [jadx](https://github.com/skylot/jadx) | Android | Turns app code into more readable Java. Not every part converts | Not tested |
+| [MobSF](https://github.com/MobSF/Mobile-Security-Framework-MobSF) | Both | Automatic security report on an app file. Can raise false alarms | Not tested |
+| [ideviceinstaller](https://www.libimobiledevice.org/) | iPhone | Lists installed apps and versions | Installs |
+| [pymobiledevice3](https://github.com/doronz88/pymobiledevice3) | iPhone | Lists apps and reads device information | Not tested |
+
+## Tools on the phone
+
+| Tool | Phone | What it does | Limits |
+|---|---|---|---|
+| [App Privacy Report](https://support.apple.com/102188) | iPhone | Shows which domains apps contact. Built in | Starts only when you turn it on. Doesn't show what was sent |
+| [PCAPdroid](https://github.com/emanuele-f/PCAPdroid) | Android | Shows an app's connections, without rooting | Uses Android's VPN slot, so the app may see a VPN. Contents are normally encrypted |
+| [Exodus Privacy](https://exodus-privacy.eu.org/en/page/what) | Android | Lists known advertising trackers and permissions | Looks for known trackers, so it may not notice this check |
+
+We haven't tested these. **Seeing a connection to Anthropic is normal**: the
+app needs it to work, so it isn't evidence of a device check.
+
+## Tools that answer a different question
+
+[MVT](https://docs.mvt.re/en/latest/) and
+[AndroidQF](https://github.com/mvt-project/androidqf) look for signs that a
+phone was compromised by spyware. They're respected tools, but a clean result
+says **nothing** about this check. If you think you're being targeted, contact
+a digital security helpline.
+
+## Commands
+
+Replace `base.apk` with your copied file.
+[How to copy it](MOBILE.md#getting-the-android-file).
+
+```sh
+# Name, version and permissions
+aapt dump badging base.apk | grep -E "^package|^uses-permission"
+
+# Who signed it. Compare with another copy you trust
+apksigner verify --print-certs base.apk
+
+# Unpack it, then search the readable code
+apktool d -r -o unpacked base.apk
+grep -rnE "device_check_token|umber.?finch" unpacked
+
+# iPhone: plug in, unlock and tap Trust
+ideviceinstaller -l
+```
+
+Some newer versions use `ideviceinstaller list` instead of `-l`.
+
+**Commands to avoid**
+
+- `ideviceinstaller` can also install and remove apps. Only use the list
+  option.
+- `idevicecrashreport` **moves** crash reports off the phone unless you add
+  `--keep`.
+
+### Warning: don't search an app file directly
+
+App files are compressed. In our test, YARA found a name in an unpacked app but
+**missed it** in the original `.apk`. A plain `grep` can miss it for the same
+reason. Unpack first, or use our checker, which does it for you.
+
+## Stay safe
+
+- Download tools only from their official pages or your system's library.
+- Don't root or jailbreak a phone you rely on, or install modified apps.
+- Turn off USB debugging when you finish.
+- Uploading files to an online scanner shares them. Keep phone backups, network
+  captures and privacy reports private; they can hold very personal data.
+
+## Could we build our own?
+
+Yes, on top of these. Our checker already does the name search. The most useful
+next step would be one read-only Linux command that:
+
+1. reads the version of the Claude app on a connected Android phone
+2. copies the app files with `adb`
+3. records the signer with `apksigner` and the file hash
+4. runs our checker and compares the result with an earlier version
+5. saves a report with no device identifiers, ready to share
+
+For iPhone it could list the app version, but encryption would still prevent a
+clear answer. **This isn't built yet.** Suggestions for tools to include are
+welcome.
+
+## Sources
+
+Tool descriptions come from the packages we installed and search summaries of
+the linked pages. We read Apple's App Privacy Report page directly.
+Other sources: [PCAPdroid limits](https://learn.secbyte.org/tools/pcapdroid),
+[Exodus FAQ](https://exodus-privacy.eu.org/en/page/faq),
+[mobile testing overview](https://www.vervali.com/blog/open-source-mobile-app-security-testing-mobsf-qark-and-the-mastg-toolchain-2026/).

@@ -36,9 +36,32 @@ channel doesn't prove a copy is fixed.
 | Have an AI assistant walk me through it | [PROMPT.md](PROMPT.md) |
 | Use Claude on my phone without the app | [docs/BROWSER.md](docs/BROWSER.md) |
 | Check a copy of the phone app, or research it | [docs/MOBILE.md](docs/MOBILE.md) |
+| Find iPhone and Android forensic tools | [docs/TOOLS.md](docs/TOOLS.md) |
 | See the evidence and open questions | [docs/FINDINGS.md](docs/FINDINGS.md) |
 
 If your work or school manages the device, ask its IT team first.
+
+## Checking a phone
+
+No tool can remove the code from the official phone app; only an app update can.
+Tools can help you look:
+
+| Phone | Easiest option | For researchers |
+|---|---|---|
+| Android | PCAPdroid shows which servers an app contacts | Copy the app with `adb`, then run [our checker](tools/check_mobile_app.py) |
+| iPhone/iPad | App Privacy Report, built in, shows which domains an app contacts | Limited: App Store apps are normally encrypted, so expect "couldn't tell" |
+
+```sh
+# Search a copied Android app for the reported names (read-only, works offline)
+python3 tools/check_mobile_app.py base.apk
+```
+
+- A match doesn't prove a check ran, and no match doesn't prove there isn't one.
+- Connections to Anthropic are normal and aren't evidence of a device check.
+- Our checker has been tested on real open-source Android apps, but **not yet
+  on the Claude app**. If you try it, please share the result, not the app file.
+
+[docs/TOOLS.md](docs/TOOLS.md) compares the other tools and explains their limits.
 
 ## Contributing
 

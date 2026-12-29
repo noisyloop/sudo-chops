@@ -1,7 +1,7 @@
 # Phones and tablets: research and options
 
 Last updated: 29 December 2026. **Work in progress.** Compiled from search
-summaries; the full pages were not opened and no real phone or app was tested.
+summaries; the full pages were not opened and no real phone or copy of the Claude app was tested.
 
 ## Is there a fix?
 
@@ -36,24 +36,10 @@ confirmed them.
   reported not to survive uninstalling, though a separate Apple risk metric
   can. [3]
 
-## Tools researchers can use
+## Forensic tools
 
-These tools can **look**, not **fix**. Use them only on your own device, or
-with its owner's permission.
-
-| Tool | Runs on | Useful for | Limits |
-|---|---|---|---|
-| `adb` | Linux, Mac, Windows | App version, copying the installed app file | Needs USB debugging; turn it off afterwards |
-| jadx, apktool | Linux, Mac, Windows | Reading Android app code | Shows what code could do, not what ran |
-| App Privacy Report | iPhone/iPad, iOS 15.2+ | Which domains an app contacted; can be exported [4] | Only records after you turn it on; doesn't show what was sent |
-| AndroidQF + MVT | Linux and others | Looking for signs of spyware compromise [5] | **Wrong tool for this question.** Not designed to detect this code |
-
-The `adb`, jadx and apktool rows are from general knowledge, not sources
-checked for this page. iPhone app files are normally encrypted, so reading
-their code is much harder.
-
-**Privacy warning:** AndroidQF output, phone backups and privacy reports can
-hold very personal data. Never post them here.
+See [TOOLS.md](TOOLS.md) for iPhone and Android tools, what each can and can't
+show, and which ones we've tested. They can **look**, not **fix**.
 
 ## Check a copy of the app
 
@@ -62,8 +48,10 @@ app file for the reported names `umber-finch` and `device_check_token`. It
 doesn't change or run the app, uses no network, and needs only Python 3.8+.
 **It finds names; it doesn't remove anything.**
 
-**Testing status:** tested on small fake app files only, not a real Claude app.
-The `adb` steps are also untested.
+**Testing status:** run on 43 real open-source Android app files from the
+F-Droid project, with no false matches (one had no code, so it correctly gave
+COULDN'T TELL). It also found a name we planted in a copy of one. It hasn't been
+run on a real Claude app or a real iPhone app, and the `adb` steps are untested.
 
 ```sh
 # One file, or an older and newer version to compare
@@ -143,7 +131,7 @@ couldn't remove anything or prove an app has no device checks.
 1. [The Hacker News](https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html) and [Clash Report](https://clashreport.com/world/articles/anthropic-admits-claude-ios-and-android-apps-also-contained-device-check-code-2py433ifgi)
 2. [LiteLoaderCC report](https://github.com/LiteLoaderCC/claude-risk-control-report)
 3. [love98ooo telemetry audit](https://github.com/love98ooo/claude-telemetry-audit) and its [iOS audit](https://github.com/love98ooo/claude-telemetry-audit/pull/1)
-4. [Apple: Inspecting app activity data](https://developer.apple.com/documentation/network/inspecting-app-activity-data.md) and [About App Privacy Report](https://support.apple.com/102188)
+4. Tools: [Apple: Inspecting app activity data](https://developer.apple.com/documentation/network/inspecting-app-activity-data.md) and [About App Privacy Report](https://support.apple.com/102188)
 5. [MVT documentation](https://docs.mvt.re/en/latest/android/methodology/) and [AndroidQF](https://github.com/mvt-project/androidqf)
 6. [The New Stack](https://thenewstack.io/anthropic-rattle-verified-language/) and [DevOps.com](https://devops.com/anthropic-releases-rattle-a-rust-like-language-that-proves-code-correct-down-to-the-machine)
 
