@@ -77,6 +77,21 @@ python3 tools/check_mobile_app.py base.apk
 Security researchers who can wipe a spare device can go further with a
 decrypted app binary: see [docs/RESEARCH-IOS.md](docs/RESEARCH-IOS.md).
 
+## All documentation
+
+Every page in this repo, in one place:
+
+- [PROMPT.md](PROMPT.md) — a guided, read-only-first prompt for an AI assistant
+- [docs/MANUAL-CHECK.md](docs/MANUAL-CHECK.md) — check and fix your own computer (Mac, Windows, Linux)
+- [docs/BROWSER.md](docs/BROWSER.md) — use Claude without the phone app
+- [docs/MOBILE.md](docs/MOBILE.md) — phones and tablets: what's reported, and reading version numbers
+- [docs/TOOLS.md](docs/TOOLS.md) — the full list of iPhone and Android forensic tools
+- [docs/IPHONE.md](docs/IPHONE.md) — iPhone and iPad: privacy report, version check and backup search
+- [docs/SWITCHING.md](docs/SWITCHING.md) — moving to GrapheneOS or LineageOS
+- [docs/RESEARCH-IOS.md](docs/RESEARCH-IOS.md) — advanced iOS research access (researchers only)
+- [docs/ORG.md](docs/ORG.md) — for organizations and IT, and how to request the SOC 2 report
+- [docs/FINDINGS.md](docs/FINDINGS.md) — the evidence, open questions and sources
+
 ## Contributing
 
 Corrections and independent tests are welcome. Please include:
