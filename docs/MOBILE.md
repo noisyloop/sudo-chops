@@ -17,6 +17,22 @@ What you can do:
 
 Neither erases data already sent.
 
+## Reading the version number
+
+**Don't mix up phone and desktop versions.** 20.3155.2, 20.9373.0 and
+19.39161.8 are the fixed **desktop** versions. Some trackers list them simply
+as "Claude". They say nothing about your phone.
+
+**Phone versions seem to contain a date.** A
+[release tracker](https://releases.sh/anthropic/claude) lists 1.261209.19 as
+released on 10 December 2026, so `261209` looks like 2026-12-09. This is our
+inference, not something Anthropic has said. If it's right:
+
+- **Dated before 29 December 2026** (below `261229`): probably still has the
+  code, because removal was still being described as "upcoming" that day.
+- **Dated later:** not proof of a fix. That needs a fixed version named by
+  Anthropic, or a check of the app itself.
+
 ## What has been reported
 
 These come from independent analyses, not from Anthropic, and we haven't
