@@ -34,8 +34,8 @@ channel doesn't prove a copy is fixed.
 |---|---|
 | Check or fix my computer myself | [docs/MANUAL-CHECK.md](docs/MANUAL-CHECK.md) |
 | Have an AI assistant walk me through it | [PROMPT.md](PROMPT.md) |
-| Deal with my phone or tablet | [Phones and tablets](docs/MANUAL-CHECK.md#phones-and-tablets) |
-| Research the mobile apps, tools and possible fixes | [docs/MOBILE.md](docs/MOBILE.md) |
+| Use Claude on my phone without the app | [docs/BROWSER.md](docs/BROWSER.md) |
+| Check a copy of the phone app, or research it | [docs/MOBILE.md](docs/MOBILE.md) |
 | See the evidence and open questions | [docs/FINDINGS.md](docs/FINDINGS.md) |
 
 If your work or school manages the device, ask its IT team first.
@@ -51,6 +51,8 @@ Corrections and independent tests are welcome. Please include:
 
 Don't post tokens, settings files, device identifiers or unredacted logs, and
 don't upload copies of the app or its code.
+
+To test the phone app checker: `python3 -m unittest discover tests`
 
 ## License
 

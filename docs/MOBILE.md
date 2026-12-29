@@ -13,7 +13,7 @@ What you can do:
 
 1. Install official updates. Anthropic is reported to have said the code is
    off and that updates will remove it. [1] We found no fixed version number.
-2. Or delete the app and use claude.ai in a browser.
+2. Or [delete the app and use claude.ai in a browser](BROWSER.md).
 
 Neither erases data already sent.
 
@@ -55,31 +55,62 @@ their code is much harder.
 **Privacy warning:** AndroidQF output, phone backups and privacy reports can
 hold very personal data. Never post them here.
 
-## Android: check a copy of the app on Linux
+## Check a copy of the app
 
-This copies the app file to your computer and searches the copy. It changes
-nothing in the app and doesn't touch your chats. The search was tested on a
-fake app file only; the `adb` steps are **untested**. The package name
-`com.anthropic.claude` is an assumption, which the first command checks.
+[`tools/check_mobile_app.py`](../tools/check_mobile_app.py) searches a copied
+app file for the reported names `umber-finch` and `device_check_token`. It
+doesn't change or run the app, uses no network, and needs only Python 3.8+.
+**It finds names; it doesn't remove anything.**
+
+**Testing status:** tested on small fake app files only, not a real Claude app.
+The `adb` steps are also untested.
 
 ```sh
-# Confirm the package name, then the version
+# One file, or an older and newer version to compare
+python3 tools/check_mobile_app.py base.apk
+python3 tools/check_mobile_app.py old-base.apk new-base.apk
+```
+
+| Result | Meaning |
+|---|---|
+| **FOUND** | A reported name is in the file. It doesn't prove a check ran |
+| **NOT FOUND** | All the files were read and no name matched. It could still be renamed, encrypted or downloaded later |
+| **COULDN'T TELL** | Some of the app couldn't be read, so don't draw a conclusion |
+
+On iPhone, `device_check_token` could also be ordinary use of Apple's
+DeviceCheck service, so treat that match as a clue only.
+
+### Getting the Android file
+
+Use your own phone. Turn on USB debugging, and turn it off again afterwards.
+The package name `com.anthropic.claude` is an assumption, which the first
+command checks.
+
+```sh
+# Confirm the package name, then note the version
 adb shell pm list packages | grep -i anthropic
 adb shell dumpsys package com.anthropic.claude | grep versionName
 
-# See the app's files, then copy the one ending in base.apk
+# List the app's files, then copy each one shown
 adb shell pm path com.anthropic.claude
 adb pull /path/shown/above/base.apk
-
-# Search the code. It is compressed, so searching base.apk directly misses it.
-unzip -p base.apk 'classes*.dex' | grep -aoiE "umber.?finch|device_check_token" | sort | uniq -c
-
-# Prove the search works: this should be more than 0
-unzip -p base.apk 'classes*.dex' | grep -aoF "Landroid/" | wc -l
 ```
 
-A match means that name is in the app, not that the code ran. No match doesn't
-prove the code is absent: it may be renamed, encrypted or in another file.
+Check `base.apk` first, as it normally holds the main code. The others may be
+"splits" without code, which give COULDN'T TELL.
+
+### iPhone: expect "couldn't tell"
+
+App Store apps are normally encrypted, and iPhones don't offer a simple way to
+copy one out. If you lawfully have an `.ipa` file, the checker reads its
+version and searches the unencrypted parts. When the main code is encrypted
+and nothing matches, it says COULDN'T TELL. It doesn't break the encryption,
+and we don't recommend jailbreaking or downloading unofficial copies.
+
+For most people, [App Privacy Report](https://support.apple.com/102188) is more
+practical. Turn it on in **Settings > Privacy & Security > App Privacy
+Report**. It shows which domains the app contacts from then on, but not what it
+sent, so it can't confirm or rule out a device check.
 
 ## Could Rattle provide a fix?
 
@@ -91,29 +122,19 @@ specification.
 **It can't fix the phone apps.** The barrier is the phone's app isolation, not
 the language. Being low level doesn't get around that. In addition:
 
-- Its machine model is reported to cover x86 and Linux processes. Phones
-  mostly use ARM chips, and we found no evidence of iOS or Android support.
+- Its [official README](https://github.com/anthropics/rattle/blob/main/rattle/README.md)
+  reportedly says it supports only x86-64 Linux. Phones mostly use ARM chips.
 - It is reported to be an unmaintained research preview with no security
   audit, and part of its compiler is unverified. [6]
 
-**Where it might help:** a small, read-only Linux checker that searches a
-copied app file. The useful things to prove would be:
-
-- it reports "found" exactly when the searched bytes contain the name
-- it never reads outside the file's data
-- it reports "couldn't tell" if the file can't be fully read
-
-Even a proven checker only answers "is this name here?", not "is this app
-free of device checks?".
-
-**Status: no Rattle code has been written.** Next steps are to read the
-official repository, confirm the supported platforms, and get the compiler
-running, so that anything published here has been compiled and tested.
+The checker above is written in Python instead, so more people can read and run
+it. A Rattle version could prove parts of the search are correct, but it still
+couldn't remove anything or prove an app has no device checks.
 
 ## Help wanted
 
 - The first iOS and Android versions without the code
-- Results from the Android commands above on a real app
+- Checker results from a real app, with its version and SHA-256 hash
 - App Privacy Report domain lists, with personal details removed
 - Independent confirmation of the reported features
 
