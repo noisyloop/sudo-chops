@@ -37,6 +37,7 @@ channel doesn't prove a copy is fixed.
 | Use Claude on my phone without the app | [docs/BROWSER.md](docs/BROWSER.md) |
 | Check a copy of the phone app, or research it | [docs/MOBILE.md](docs/MOBILE.md) |
 | Find iPhone and Android forensic tools | [docs/TOOLS.md](docs/TOOLS.md) |
+| Check an iPhone or iPad | [docs/IPHONE.md](docs/IPHONE.md) |
 | See the evidence and open questions | [docs/FINDINGS.md](docs/FINDINGS.md) |
 
 If your work or school manages the device, ask its IT team first.
@@ -49,11 +50,15 @@ Tools can help you look:
 | Phone | Easiest option | For researchers |
 |---|---|---|
 | Android | PCAPdroid shows which servers an app contacts | Connect it to a Linux computer and run [our combined check](docs/TOOLS.md#our-combined-android-check) |
-| iPhone/iPad | App Privacy Report, built in, shows which domains an app contacts | Limited: App Store apps are normally encrypted, so expect "couldn't tell" |
+| iPhone/iPad | App Privacy Report, built in, shows which domains an app contacts | [Our iPhone tools](docs/IPHONE.md) read that report and check the app version. They can't search the encrypted code |
 
 ```sh
 # Check the Claude app on a connected Android phone (changes nothing in the app)
 python3 tools/check_android_phone.py
+
+# iPhone: summarise an exported App Privacy Report, or check the app version
+python3 tools/read_privacy_report.py App_Privacy_Report.ndjson
+python3 tools/check_iphone_version.py
 
 # Or search an app file you've already copied
 python3 tools/check_mobile_app.py base.apk
