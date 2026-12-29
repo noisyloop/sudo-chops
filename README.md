@@ -39,6 +39,7 @@ channel doesn't prove a copy is fixed.
 | Find iPhone and Android forensic tools | [docs/TOOLS.md](docs/TOOLS.md) |
 | Check an iPhone or iPad | [docs/IPHONE.md](docs/IPHONE.md) |
 | Move to GrapheneOS or LineageOS | [docs/SWITCHING.md](docs/SWITCHING.md) |
+| Deal with this as an organization or IT | [docs/ORG.md](docs/ORG.md) |
 | Study the app's code (security researchers) | [docs/RESEARCH-IOS.md](docs/RESEARCH-IOS.md) |
 | See the evidence and open questions | [docs/FINDINGS.md](docs/FINDINGS.md) |
 
