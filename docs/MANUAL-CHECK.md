@@ -108,4 +108,4 @@ As of 29 December 2026, similar code is reported as switched off but still
 present, and we found no fixed version number. You can:
 
 - keep the app, and install updates from the App Store or Google Play, or
-- delete the app and use claude.ai in a browser.
+- [delete the app and use claude.ai in a browser](BROWSER.md).

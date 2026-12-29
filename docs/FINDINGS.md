@@ -39,12 +39,16 @@ Last updated: 29 December 2026.
   could count keyboard and mouse events in Claude's main view for five
   seconds. Counting events is not recording what was typed; one researcher
   reportedly found no evidence of that. [10]
+- **Linux (unconfirmed):** Tom's Hardware reports that evidence of the code was
+  found in an earlier Linux release. Neither the LiteLoaderCC researchers nor
+  Anthropic is reported to have confirmed it. We don't know which version. [11]
 - **Removal:** testing reportedly found 20.3155.2 clean on Windows and Mac. [9]
 
 ## Open questions
 
 - Has anyone independently checked 20.9373.0 or 19.39161.8?
-- Did any Linux build contain the file?
+- Which Linux version is reported to have contained the code, who found it, and
+  can anyone confirm it?
 - Which iOS and Android versions contain the code, which remove it, and what
   did it collect?
 - What was actually sent from real devices, as opposed to what could be?
@@ -68,6 +72,7 @@ from Claude". Its reported address, which we could not open, is
 8. [Security Affairs](https://securityaffairs.com/206760/ai/claude-desktop-secretly-collected-136-device-data-fields-researchers-find.html), [Security Online](https://securityonline.info/claude-desktop-device-check-umber-finch/) and [TechBytes](https://techbytes.app/posts/claude-desktop-for-windows-device-checks-an-analysis-of-umber/)
 9. [Android Authority](https://www.androidauthority.com/claude-desktop-hidden-device-scanner-removed-3750308/)
 10. [Objective-See](https://objective-see.org/blog/blog_0x8B.html)
+11. [Tom's Hardware](https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse)
 
 The search summaries combined several pages at once, so a citation may point
 to the wrong page in its group. Corrections are welcome.
