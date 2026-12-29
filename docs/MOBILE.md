@@ -15,7 +15,9 @@ What you can do:
    off and that updates will remove it. [1] We found no fixed version number.
 2. Or [delete the app and use claude.ai in a browser](BROWSER.md).
 
-Neither erases data already sent.
+Neither erases data already sent. Changing to
+[GrapheneOS or LineageOS](SWITCHING.md) doesn't fix the app either, but some people
+may want it for wider privacy reasons.
 
 ## Reading the version number
 

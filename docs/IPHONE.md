@@ -1,11 +1,12 @@
 # Check an iPhone or iPad
 
-Two small tools help you look at the Claude app on an iPhone. **Neither can
+Three small tools help you look at the Claude app on an iPhone. **None can
 remove code, or tell you whether a device check ran.** iPhone apps can't look
 inside each other, and App Store code is normally encrypted.
 
-**Testing status:** tested with made-up reports and a stand-in for a phone.
-Not yet tried with a real iPhone, a real exported report or a-Shell.
+**Testing status:** tested with made-up reports, a stand-in for a phone and small
+encrypted backups we made ourselves. Not yet tried with a real iPhone, report or
+backup, or in a-Shell.
 
 On a work or school phone, ask IT first.
 
@@ -75,11 +76,94 @@ It only asks for the app list and shows only Claude. As of 29 December 2026 we
 found no fixed iPhone version named, so the number can't yet tell you whether
 your copy is fixed. It will be useful once one is.
 
+## 3. For researchers: search a backup
+
+An encrypted iPhone backup holds data Claude saved on the phone. This looks for
+the reported names in it.
+
+**A backup doesn't contain the app's code**, and reportedly
+[leaves out caches and temporary files](https://imazing.com/guides/ios-backupagent).
+So finding nothing proves little.
+
+**This is the most private option here.** An encrypted backup can hold messages,
+saved passwords, Health data and your chats. Only do this on your own phone and
+on a computer you trust, ideally one with an encrypted disk. Never share the
+backup.
+
+**Make the backup.** On a Mac or Windows PC, follow
+[Apple's steps for an encrypted backup](https://support.apple.com/en-us/108353).
+On Linux:
+
+```sh
+mkdir -p ~/iphone-backup
+idevicebackup2 -i encryption on ~/iphone-backup
+idevicebackup2 backup --full ~/iphone-backup
+```
+
+Keep the password safe. Turning on encryption is a setting on the phone, so it
+stays on for later computer backups too.
+
+**Install the library and run the check** from this repo's folder:
+
+```sh
+python3 -m venv ~/backup-check
+~/backup-check/bin/pip install "iphone_backup_decrypt>=0.12.0"
+~/backup-check/bin/python tools/check_iphone_backup.py ~/iphone-backup/DEVICE-FOLDER
+```
+
+`DEVICE-FOLDER` is the long-named folder containing `Manifest.db`. Unlocking can
+take a minute or more.
+
+| Result | Meaning |
+|---|---|
+| **FOUND**, in a file name | Claude saved something with a reported name. Worth a closer look, but not proof a check ran |
+| **FOUND**, inside a file | May just be **your own chats** about this subject |
+| **NOT FOUND** | No reported name in the saved data. The code could still be in the app |
+| **COULDN'T TELL** | Some files couldn't be read |
+
+It works offline, doesn't change the backup, and never shows file contents. Add
+`--list` to see Claude's file names, but don't share that list.
+
+Use version 0.10.0 or later of
+[iphone_backup_decrypt](https://github.com/jsharkey13/iphone_backup_decrypt).
+Older versions have a
+[security problem](https://github.com/jsharkey13/iphone_backup_decrypt/security/advisories/GHSA-63p2-3674-32xw),
+and our tool refuses to use them. If you install it from the Arch AUR instead,
+check the version first.
+
+**When you finish,** delete the backup if you don't need it.
+
+### ifuse: a quick look at shared files
+
+[ifuse](https://github.com/libimobiledevice/ifuse) shows an app's Documents
+folder on a Linux computer, but only if the app allows it. Many don't, so an
+error is normal. It can't show Claude's code.
+
+```sh
+mkdir -p ~/claude-docs
+ifuse ~/claude-docs --documents com.anthropic.claude -o ro
+ls ~/claude-docs
+fusermount -u ~/claude-docs
+```
+
+These are the real files on your phone. `-o ro` asks for read-only access, but
+still don't edit or delete anything. We haven't tested this on a phone.
+
+## Arch Linux
+
+```sh
+sudo pacman -S usbmuxd libimobiledevice ideviceinstaller ifuse
+```
+
+If a package isn't found, search for it on
+[archlinux.org/packages](https://archlinux.org/packages/). We tested on Ubuntu,
+not Arch.
+
 ## If something goes wrong
 
-Both tools assume the app is called `com.anthropic.claude`. If they can't find
+All three tools assume the app is called `com.anthropic.claude`. If they can't find
 it, use `--app` with the right name. If you report a problem, send the error
-message, not your exported report.
+message, not your exported report or backup.
 
 ## Want certainty now?
 
