@@ -14,8 +14,8 @@ school phone, ask IT first.
 | I want to know... | Android | iPhone/iPad |
 |---|---|---|
 | Is a reported name in the app? | [Our combined check](#our-combined-android-check) | Our checker, but expect "couldn't tell" |
-| Which version do I have? | `adb` | `ideviceinstaller` |
-| Which servers does it contact? | PCAPdroid | App Privacy Report |
+| Which version do I have? | `adb` | [Our version check](IPHONE.md#2-check-the-apps-version) |
+| Which servers does it contact? | PCAPdroid | App Privacy Report, with [our reader](IPHONE.md#1-see-where-claude-connects) |
 | Is my copy signed by the same developer as another? | `apksigner` | Not covered |
 | What could the code do? | jadx, apktool | Very limited: the code is normally encrypted |
 | What exactly did it send about me? | No simple tool | No simple tool |
@@ -92,7 +92,9 @@ grep -rnE "device_check_token|umber.?finch" unpacked
 ideviceinstaller -l
 ```
 
-Some newer versions use `ideviceinstaller list` instead of `-l`.
+Newer versions use `ideviceinstaller list` instead of `-l`. The number shown by
+`-l` can be a build number, so [our version check](IPHONE.md#2-check-the-apps-version)
+shows both.
 
 **Commands to avoid**
 
@@ -161,8 +163,8 @@ DIFFERENT from an earlier copy, don't trust the app until you know why.
 
 It assumes the app is called `com.anthropic.claude`; use `--package` if that's
 wrong. It checks the phone's main profile, so it may miss a copy in a work
-profile. There's no iPhone version, because App Store encryption would prevent
-a clear answer.
+profile. On iPhone, App Store encryption prevents the same search, but
+[our iPhone tools](IPHONE.md) can show other useful clues.
 
 ## Sources
 

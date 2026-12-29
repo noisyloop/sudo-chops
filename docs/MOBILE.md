@@ -99,7 +99,7 @@ and nothing matches, it says COULDN'T TELL. It doesn't break the encryption,
 and we don't recommend jailbreaking or downloading unofficial copies.
 
 For most people, [App Privacy Report](https://support.apple.com/102188) is more
-practical. Turn it on in **Settings > Privacy & Security > App Privacy
+practical, and [our reader](IPHONE.md) makes it easier to use. Turn it on in **Settings > Privacy & Security > App Privacy
 Report**. It shows which domains the app contacts from then on, but not what it
 sent, so it can't confirm or rule out a device check.
 

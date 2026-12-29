@@ -5,3 +5,4 @@ __pycache__/
 *.apks
 *.apkm
 claude-check-*/
+*.ndjson
