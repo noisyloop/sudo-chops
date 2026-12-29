@@ -101,8 +101,8 @@ After updating, run the check again. Compare your version with the
 
 ## Phones and tablets
 
-You can't usefully inspect these apps on the device. Don't jailbreak, root or
-install modified apps to try.
+You can't usefully inspect these apps on the device itself. Don't jailbreak,
+root or install modified apps to try. Researchers can see [MOBILE.md](MOBILE.md).
 
 As of 29 December 2026, similar code is reported as switched off but still
 present, and we found no fixed version number. You can:

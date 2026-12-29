@@ -19,7 +19,7 @@ Last updated: 29 December 2026.
 - It is off for everyone, and the collected data is being deleted unless the
   law requires keeping it. One report notes no end date was given. [4][5]
 - The iOS and Android apps had code for a similar test. It is disabled, and
-  updates will remove it. [1]
+  updates will remove it. [1] See [MOBILE.md](MOBILE.md).
 - Fixed desktop versions: Stable 20.3155.2, Latest 20.9373.0, Staggered
   19.39161.8. [1]
 
