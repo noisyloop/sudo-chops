@@ -18,7 +18,7 @@ school phone, ask IT first.
 | Which servers does it contact? | PCAPdroid | App Privacy Report, with [our reader](IPHONE.md#1-see-where-claude-connects) |
 | Is my copy signed by the same developer as another? | `apksigner` | Not covered |
 | What did the app save on the phone? | Not covered | [Our backup check](IPHONE.md#3-for-researchers-search-a-backup) |
-| What could the code do? | jadx, apktool | Very limited: the code is normally encrypted |
+| What could the code do? | jadx, apktool | Very limited unless you have a decrypted binary ([researchers](RESEARCH-IOS.md)) |
 | What exactly did it send about me? | No simple tool | No simple tool |
 
 **Not technical?** App Privacy Report (iPhone) and PCAPdroid (Android) work on

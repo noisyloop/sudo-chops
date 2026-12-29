@@ -149,6 +149,13 @@ fusermount -u ~/claude-docs
 These are the real files on your phone. `-o ro` asks for read-only access, but
 still don't edit or delete anything. We haven't tested this on a phone.
 
+## Reading the app's code (researchers only)
+
+App Store apps are encrypted, so none of the tools above can search the Claude
+app's code on a normal iPhone. Researchers with a device they can wipe can get a
+decrypted binary and run our checker on it. This defeats the phone's security
+and isn't for ordinary users: see [RESEARCH-IOS.md](RESEARCH-IOS.md).
+
 ## Arch Linux
 
 ```sh

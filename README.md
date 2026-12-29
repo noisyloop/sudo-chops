@@ -39,6 +39,7 @@ channel doesn't prove a copy is fixed.
 | Find iPhone and Android forensic tools | [docs/TOOLS.md](docs/TOOLS.md) |
 | Check an iPhone or iPad | [docs/IPHONE.md](docs/IPHONE.md) |
 | Move to GrapheneOS or LineageOS | [docs/SWITCHING.md](docs/SWITCHING.md) |
+| Study the app's code (security researchers) | [docs/RESEARCH-IOS.md](docs/RESEARCH-IOS.md) |
 | See the evidence and open questions | [docs/FINDINGS.md](docs/FINDINGS.md) |
 
 If your work or school manages the device, ask its IT team first.
@@ -46,7 +47,8 @@ If your work or school manages the device, ask its IT team first.
 ## Checking a phone
 
 No tool can remove the code from the official phone app; only an app update can.
-Tools can help you look:
+Tools can help you look. **[docs/TOOLS.md](docs/TOOLS.md) is the full list of
+iPhone and Android forensic tools**, with what each can and can't show.
 
 | Phone | Easiest option | For researchers |
 |---|---|---|
@@ -71,6 +73,8 @@ python3 tools/check_mobile_app.py base.apk
   them, please share the result, not the app files.
 
 [docs/TOOLS.md](docs/TOOLS.md) compares the other tools and explains their limits.
+Security researchers who can wipe a spare device can go further with a
+decrypted app binary: see [docs/RESEARCH-IOS.md](docs/RESEARCH-IOS.md).
 
 ## Contributing
 
