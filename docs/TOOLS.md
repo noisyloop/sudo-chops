@@ -13,7 +13,7 @@ school phone, ask IT first.
 
 | I want to know... | Android | iPhone/iPad |
 |---|---|---|
-| Is a reported name in the app? | [Our checker](MOBILE.md#check-a-copy-of-the-app) | Our checker, but expect "couldn't tell" |
+| Is a reported name in the app? | [Our combined check](#our-combined-android-check) | Our checker, but expect "couldn't tell" |
 | Which version do I have? | `adb` | `ideviceinstaller` |
 | Which servers does it contact? | PCAPdroid | App Privacy Report |
 | Is my copy signed by the same developer as another? | `apksigner` | Not covered |
@@ -115,20 +115,54 @@ reason. Unpack first, or use our checker, which does it for you.
 - Uploading files to an online scanner shares them. Keep phone backups, network
   captures and privacy reports private; they can hold very personal data.
 
-## Could we build our own?
+## Our combined Android check
 
-Yes, on top of these. Our checker already does the name search. The most useful
-next step would be one read-only Linux command that:
+[`tools/check_android_phone.py`](../tools/check_android_phone.py) does the whole
+Android check in one command, on top of `adb`, `apksigner` and our checker.
+**It looks; it doesn't remove anything.** It's made for Linux.
 
-1. reads the version of the Claude app on a connected Android phone
-2. copies the app files with `adb`
-3. records the signer with `apksigner` and the file hash
-4. runs our checker and compares the result with an earlier version
-5. saves a report with no device identifiers, ready to share
+**Testing status:** tested with a stand-in for a phone, plus the real
+`apksigner` on a real open-source app. It has **not been run on a real phone or
+the Claude app**.
 
-For iPhone it could list the app version, but encryption would still prevent a
-clear answer. **This isn't built yet.** Suggestions for tools to include are
-welcome.
+1. Get this repo onto your computer and open a terminal in its folder.
+2. Install the tools: `sudo apt install adb apksigner`
+3. On the phone, turn on
+   [USB debugging](https://developer.android.com/studio/debug/dev-options).
+4. Connect it by USB, unlock it and accept the prompt.
+5. Run:
+
+```sh
+python3 tools/check_android_phone.py
+```
+
+After an app update, compare with your earlier report:
+
+```sh
+python3 tools/check_android_phone.py --compare claude-check-OLDVERSION/report.json
+```
+
+It reads the version, copies the app files into a new `claude-check-...` folder,
+checks who signed them, searches them and saves `report.json`. It doesn't
+install, change or delete anything on the phone, or read your chats.
+
+| Result | Meaning |
+|---|---|
+| **FOUND** | A reported name is in the app. It doesn't prove a check ran |
+| **NOT FOUND** | Every file was read and no name matched. It could still be renamed, encrypted or downloaded later |
+| **COULDN'T TELL** | Some of the app couldn't be read, so don't draw a conclusion |
+
+**Sharing results:** `report.json` leaves out the phone's serial number and file
+paths, and hides file names that reveal settings such as language. Read it
+before you share it, and never share the `.apk` files.
+
+**When you finish:** turn off USB debugging. If the signer is reported as
+DIFFERENT from an earlier copy, don't trust the app until you know why.
+
+It assumes the app is called `com.anthropic.claude`; use `--package` if that's
+wrong. It checks the phone's main profile, so it may miss a copy in a work
+profile. There's no iPhone version, because App Store encryption would prevent
+a clear answer.
 
 ## Sources
 

@@ -48,18 +48,21 @@ Tools can help you look:
 
 | Phone | Easiest option | For researchers |
 |---|---|---|
-| Android | PCAPdroid shows which servers an app contacts | Copy the app with `adb`, then run [our checker](tools/check_mobile_app.py) |
+| Android | PCAPdroid shows which servers an app contacts | Connect it to a Linux computer and run [our combined check](docs/TOOLS.md#our-combined-android-check) |
 | iPhone/iPad | App Privacy Report, built in, shows which domains an app contacts | Limited: App Store apps are normally encrypted, so expect "couldn't tell" |
 
 ```sh
-# Search a copied Android app for the reported names (read-only, works offline)
+# Check the Claude app on a connected Android phone (changes nothing in the app)
+python3 tools/check_android_phone.py
+
+# Or search an app file you've already copied
 python3 tools/check_mobile_app.py base.apk
 ```
 
 - A match doesn't prove a check ran, and no match doesn't prove there isn't one.
 - Connections to Anthropic are normal and aren't evidence of a device check.
-- Our checker has been tested on real open-source Android apps, but **not yet
-  on the Claude app**. If you try it, please share the result, not the app file.
+- These have **not yet been run on a real phone or the Claude app**. If you try
+  them, please share the result, not the app files.
 
 [docs/TOOLS.md](docs/TOOLS.md) compares the other tools and explains their limits.
 
@@ -75,7 +78,7 @@ Corrections and independent tests are welcome. Please include:
 Don't post tokens, settings files, device identifiers or unredacted logs, and
 don't upload copies of the app or its code.
 
-To test the phone app checker: `python3 -m unittest discover tests`
+To test the phone checkers: `python3 -m unittest discover tests`
 
 ## License
 

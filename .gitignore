@@ -4,3 +4,4 @@ __pycache__/
 *.xapk
 *.apks
 *.apkm
+claude-check-*/
