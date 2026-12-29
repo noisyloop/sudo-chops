@@ -56,6 +56,12 @@ Last updated: 29 December 2026.
 - Do current builds contain similar checks under another name? A name search
   can't answer this.
 
+## For organizations
+
+Team, Enterprise and API accounts were reportedly excluded; the exposure is
+personal accounts on work devices. See [ORG.md](ORG.md) for what IT can check
+and how to request the SOC 2 report.
+
 ## Sources
 
 Anthropic's article is the primary source: "Removing a fraud prevention test
