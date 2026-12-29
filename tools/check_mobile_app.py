@@ -24,6 +24,7 @@ import zipfile
 FOUND, NOT_FOUND, UNKNOWN = "FOUND", "NOT FOUND", "COULDN'T TELL"
 MAX_MEMBER = 1 << 30  # skip anything that unpacks to more than 1 GiB
 MAX_TOTAL = 4 << 30
+NO_CODE = "no app code in this file (for Android, use base.apk)"
 APP_EXTENSIONS = (".apk", ".ipa")
 
 
@@ -184,7 +185,7 @@ def check(path):
         return report
     # Without app code there was nothing meaningful to search.
     if not report.dex and not report.ios_code:
-        report.problems.append("no app code in this file (for Android, use base.apk)")
+        report.problems.append(NO_CODE)
     return report
 
 

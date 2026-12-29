@@ -70,6 +70,9 @@ DeviceCheck service, so treat that match as a clue only.
 
 ### Getting the Android file
 
+**Easier:** the [combined Android check](TOOLS.md#our-combined-android-check)
+does all of this in one command. To do it by hand:
+
 Use your own phone. Turn on USB debugging, and turn it off again afterwards.
 The package name `com.anthropic.claude` is an assumption, which the first
 command checks.
