@@ -42,7 +42,11 @@ channel doesn't prove a copy is fixed.
 | Deal with this as an organization or IT | [docs/ORG.md](docs/ORG.md) |
 | Study the app's code (security researchers) | [docs/RESEARCH-IOS.md](docs/RESEARCH-IOS.md) |
 | See the evidence and open questions | [docs/FINDINGS.md](docs/FINDINGS.md) |
-| Useful repos for learning iOS Reverse Engineering: https://github.com/GhidraEnjoyr/iOS-Reverse-Engineering | https://github.com/AzozzALFiras/iOS-Research |
+| Useful repos for learning iOS Reverse Engineering: https://github.com/GhidraEnjoyr/iOS-Reverse-Engineering 
+https://github.com/AzozzALFiras/iOS-Research 
+https://github.com/interplains/Zero-Breach-Toolkit
+https://github.com/mvt-project/mvt
+
 
 If your work or school manages the device, ask its IT team first.
 
