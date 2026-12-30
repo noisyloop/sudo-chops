@@ -4,7 +4,7 @@ Community research on "Umber Finch", an undisclosed device check that shipped
 in Claude Desktop in December 2026, and the options for removing it.
 
 This repo is for anyone who wants help, and for researchers who want to check
-or correct the findings. It is independent and not affiliated with Anthropic.
+or correct the findings. It is independent and not affiliated with Anthropic*.
 
 ## The short version
 
@@ -42,6 +42,7 @@ channel doesn't prove a copy is fixed.
 | Deal with this as an organization or IT | [docs/ORG.md](docs/ORG.md) |
 | Study the app's code (security researchers) | [docs/RESEARCH-IOS.md](docs/RESEARCH-IOS.md) |
 | See the evidence and open questions | [docs/FINDINGS.md](docs/FINDINGS.md) |
+| Useful repos for learning iOS Reverse Engineering: https://github.com/GhidraEnjoyr/iOS-Reverse-Engineering | https://github.com/AzozzALFiras/iOS-Research |
 
 If your work or school manages the device, ask its IT team first.
 
